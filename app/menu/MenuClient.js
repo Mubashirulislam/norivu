@@ -19,9 +19,6 @@ export default function MenuClient() {
       {/* Tab bar — sticky under nav */}
       <div className="wrap">
         <nav className="tab-bar" role="tablist" aria-label={lang === 'de' ? 'Menü-Kategorien' : 'Menu categories'}>
-          <p style={{ fontSize: 10, color: 'var(--dimmest)', letterSpacing: '.1em', marginRight: 'auto', alignSelf: 'center' }}>
-            {tx.menu.allergenNote}
-          </p>
           {Object.entries(tabs).map(([key, label]) => (
             <button
               key={key}
@@ -33,6 +30,7 @@ export default function MenuClient() {
               {label}
             </button>
           ))}
+          <p className="tab-allergen-note">{tx.menu.allergenNote}</p>
         </nav>
       </div>
 

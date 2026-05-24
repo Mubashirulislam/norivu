@@ -22,10 +22,10 @@ export default function Footer() {
     <footer className="footer" role="contentinfo">
       <div className="footer-inner">
         <NoriuvLogo />
-        <p className="footer-imp">
-          <strong>{tx.footer.imprint}</strong>
-          {tx.footer.text}
-        </p>
+        <div className="footer-legal">
+          <span className="footer-imp-label">{tx.footer.imprint}</span>
+          <span className="footer-imp-text">{tx.footer.text}</span>
+        </div>
       </div>
     </footer>
   )

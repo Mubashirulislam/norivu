@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { X, Menu } from 'lucide-react'
 import { useLang } from '../lib/lang'
 import { T } from '../lib/translations'
 
@@ -14,6 +15,12 @@ export default function Nav() {
     document.body.style.overflow = open ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
   }, [open])
+
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [])
 
   return (
     <>
@@ -35,15 +42,14 @@ export default function Nav() {
               <button className={lang === 'en' ? 'active' : ''} onClick={() => setLang('en')} aria-pressed={lang === 'en'}>EN</button>
             </div>
             <Link href="/reservations" className="nav-reserve">{tx.nav.reserve}</Link>
-            <button className="nav-burger" onClick={() => setOpen(true)} aria-label="Open navigation" aria-expanded={open}>
-              <span /><span /><span />
+            <button className="nav-burger" onClick={() => setOpen(o => !o)} aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open}>
+              {open ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
       </nav>
 
       <div className={`nav-mobile${open ? ' open' : ''}`} role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden={!open}>
-        <button className="nav-mobile-close" onClick={() => setOpen(false)} aria-label="Close">✕</button>
         <Link href="/" onClick={() => setOpen(false)}>Norivu</Link>
         <Link href="/menu" onClick={() => setOpen(false)}>{tx.nav.menu}</Link>
         <Link href="/mittagsmenu" onClick={() => setOpen(false)}>{tx.nav.lunch}</Link>
